@@ -1,0 +1,135 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const lastUpdated = 'December 6, 2026';
+const userAgent = 'Mozilla/5.0 (compatible; ChauchitaBot/1.0; +https://www.beautomata.com/chauchita-bot)';
+---
+
+<BaseLayout
+  lang="en"
+  pathname="/en/chauchita-bot"
+  title="Automata — ChauchitaBot"
+  description="What ChauchitaBot, Chauchita's price reader, reads, how often, how to recognize it, how to block it and how to reach us."
+>
+  <section class="section">
+    <div class="shell">
+      <div class="max-w-3xl">
+        <div class="section-index mb-8">
+          <span>—</span>
+          <span>Bot</span>
+        </div>
+        <h1 class="h-display mb-6">
+          Chauchita <em>Bot</em>.
+        </h1>
+        <p class="t-lead mb-6 max-w-2xl">
+          Chauchita's reader of public prices: what it reads, how often and how to block it.
+        </p>
+        <p class="t-caption t-mono">Last updated: {lastUpdated}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="shell">
+      <div class="max-w-3xl space-y-14">
+
+        <div>
+          <div class="label-upper mb-4">01 — What it is</div>
+          <h2 class="h-card mb-5">A bot that reads public supermarket prices.</h2>
+          <div class="t-body space-y-4">
+            <p>
+              <strong class="text-[color:var(--color-ink)] font-medium">ChauchitaBot</strong> is the price reader behind
+              Chauchita, a grocery price comparison app for Lima, Peru. It builds the cheapest basket for each person by
+              comparing each product's price and the delivery fee across stores.
+            </p>
+          </div>
+        </div>
+
+        <hr class="hr-subtle" />
+
+        <div>
+          <div class="label-upper mb-4">02 — What it reads</div>
+          <h2 class="h-card mb-5">Only what any visitor sees, with no account.</h2>
+          <div class="t-body space-y-4">
+            <ul class="list-disc pl-5 space-y-1">
+              <li>The public catalog: each product's name, brand, price, stock and category.</li>
+              <li>The public delivery simulation, to know whether a store delivers to a district and what it charges.</li>
+            </ul>
+            <p>
+              It never logs in, uses no accounts or carts, solves no captchas and never opens account or checkout pages.
+              It stores no one's personal data.
+            </p>
+          </div>
+        </div>
+
+        <hr class="hr-subtle" />
+
+        <div>
+          <div class="label-upper mb-4">03 — How often</div>
+          <h2 class="h-card mb-5">One crawl a day, overnight, plus small lookups.</h2>
+          <div class="t-body space-y-4">
+            <ul class="list-disc pl-5 space-y-1">
+              <li>
+                <strong class="text-[color:var(--color-ink)] font-medium">Catalog crawl:</strong> once a day, from 4:00
+                (Lima time). At most 3 requests at a time per store; on the largest catalog that is about 5 per second for
+                under an hour. On Freshmart it goes one request per second, one after another.
+              </li>
+              <li>
+                <strong class="text-[color:var(--color-ink)] font-medium">When someone asks for a plan:</strong> it checks
+                the live price and delivery of that person's products. A few requests per request.
+              </li>
+              <li>
+                If a store returns errors or asks it to wait (<span class="t-mono">Retry-After</span>), the bot waits longer
+                each time and retries up to 3 times, then skips that page. If the store blocks it (HTTP 403), the crawl of
+                that store stops until the next day.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="hr-subtle" />
+
+        <div>
+          <div class="label-upper mb-4">04 — How to recognize it</div>
+          <h2 class="h-card mb-5">It always says who it is.</h2>
+          <div class="t-body space-y-4">
+            <p>Every request carries this <span class="t-mono">User-Agent</span>:</p>
+            <p class="t-mono break-all">{userAgent}</p>
+            <p>It never poses as a browser.</p>
+          </div>
+        </div>
+
+        <hr class="hr-subtle" />
+
+        <div>
+          <div class="label-upper mb-4">05 — How to block or limit it</div>
+          <h2 class="h-card mb-5">It follows your robots.txt.</h2>
+          <div class="t-body space-y-4">
+            <p>
+              ChauchitaBot follows the <span class="t-mono">robots.txt</span> standard
+              (<a href="https://www.rfc-editor.org/rfc/rfc9309.html" class="underline underline-offset-4 hover:text-[color:var(--color-ink)]">RFC 9309</a>). To keep it off your site:
+            </p>
+            <pre class="t-mono"><code>User-agent: ChauchitaBot
+Disallow: /</code></pre>
+            <p>If you would rather it read less or at another time, write to us and we will adjust it.</p>
+          </div>
+        </div>
+
+        <hr class="hr-subtle" />
+
+        <div>
+          <div class="label-upper mb-4">06 — Contact</div>
+          <h2 class="h-card mb-5">Are you a store with a question?</h2>
+          <div class="t-body space-y-4">
+            <p>
+              Email
+              <a href="mailto:hello@beautomata.com?subject=ChauchitaBot" class="underline underline-offset-4 hover:text-[color:var(--color-ink)]">hello@beautomata.com</a>
+              with the subject "ChauchitaBot". We reply on business days.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</BaseLayout>
