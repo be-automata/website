@@ -2,12 +2,6 @@
 
 All notable changes to the Automata website are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions use the 4-digit `MAJOR.MINOR.PATCH.MICRO` scheme.
 
-## [0.1.5.0] - 2026-12-06
-
-### Added
-
-- **`/chauchita-bot` and `/en/chauchita-bot`**: the public page of ChauchitaBot, the price reader of Chauchita (a Lima grocery price comparison app). It says what the bot reads (public catalog and delivery simulation only, no accounts), how often (at most 1 request per second, overnight), its exact `User-Agent`, how to block it in `robots.txt` (`User-agent: ChauchitaBot`) and the contact (hello@beautomata.com). The bot's `User-Agent` links here, as RFC 9309 recommends. Not linked from the navigation. Language-switch e2e cases added.
-
 ## [0.1.4.0] - 2026-05-30
 
 ### Changed

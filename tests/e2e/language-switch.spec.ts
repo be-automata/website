@@ -117,24 +117,4 @@ test.describe('Language switcher', () => {
     await expect(page).toHaveURL(new RegExp(`/en/cases/${slug}/?$`));
     await expect(page.locator('main h1')).toBeVisible();
   });
-
-  test('chauchita-bot: ES → EN keeps the page (same slug in both languages)', async ({ page }) => {
-    await page.goto('/chauchita-bot');
-    await expect(page.locator('main h1')).toContainText('Chauchita');
-    await expect(page.getByText('ChauchitaBot/1.0').first()).toBeVisible();
-    await langSwitcher(page).click();
-    await page.waitForLoadState('domcontentloaded');
-
-    await expect(page).toHaveURL(/\/en\/chauchita-bot\/?$/);
-    await expect(page.getByText('It never poses as a browser.')).toBeVisible();
-  });
-
-  test('chauchita-bot: EN → ES keeps the page', async ({ page }) => {
-    await page.goto('/en/chauchita-bot');
-    await langSwitcher(page).click();
-    await page.waitForLoadState('domcontentloaded');
-
-    await expect(page).toHaveURL(/localhost:4321\/chauchita-bot\/?$/);
-    await expect(page.getByText('Nunca se presenta como un navegador.')).toBeVisible();
-  });
 });
